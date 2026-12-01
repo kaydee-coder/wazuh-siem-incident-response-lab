@@ -1,0 +1,24 @@
+<!--
+  Wazuh Agent Configuration Snippet — Real-Time File Integrity Monitoring (FIM)
+  Target Host: ubuntu-target (192.168.56.101)
+  File Path:   /var/ossec/etc/ossec.conf (inside the <syscheck> block)
+
+  Apply & Verify:
+    sudo systemctl restart wazuh-agent
+    sudo systemctl is-active wazuh-agent
+-->
+
+<syscheck>
+  <disabled>no</disabled>
+
+  <!-- Default periodic scan interval (12 hours) -->
+  <frequency>43200</frequency>
+  <scan_on_start>yes</scan_on_start>
+
+  <!-- Default Linux system directories -->
+  <directories>/etc,/usr/bin,/usr/sbin</directories>
+  <directories>/bin,/sbin,/boot</directories>
+
+  <!-- Lab Use Case 2: Real-time monitoring with content/checksum diff reporting -->
+  <directories realtime="yes" report_changes="yes">/home/vboxuser/fim_test</directories>
+</syscheck>

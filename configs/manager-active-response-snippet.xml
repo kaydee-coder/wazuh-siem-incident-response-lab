@@ -1,0 +1,31 @@
+<!--
+  Wazuh Manager Configuration Snippet — Automated Containment (Active Response)
+  Container: single-node-wazuh.manager-1 (192.168.56.1)
+  File Path: /var/ossec/etc/ossec.conf
+
+  Notes:
+    - <location>local</location> executes firewall-drop on the monitored agent
+      that generated the alert (ubuntu-target), logging to:
+      /var/ossec/logs/active-responses.log on the agent.
+    - Rule 5763 correlates repeated SSH authentication failures (Rule 5760,
+      frequency=8 within 120s, same_source_ip) against a valid Linux user.
+    - Timeout is set to 600 seconds (10 minutes) before automatic unblock (Rule 652).
+
+  Apply & Verify (inside Wazuh Manager container):
+    /var/ossec/bin/wazuh-control restart
+-->
+
+<!-- Predefined firewall-drop command (already present in default ossec.conf) -->
+<command>
+  <name>firewall-drop</name>
+  <executable>firewall-drop</executable>
+  <timeout_allowed>yes</timeout_allowed>
+</command>
+
+<!-- Active Response trigger added for SSH brute-force escalation -->
+<active-response>
+  <command>firewall-drop</command>
+  <location>local</location>
+  <rules_id>5763</rules_id>
+  <timeout>600</timeout>
+</active-response>
